@@ -24,11 +24,10 @@ RAG Transparency Lab is built as a **debugging and teaching interface**. It help
 - why reranking and filtering often matter more than prompt tweaks,
 - and how grounded generation depends on context quality upstream.
 
-This makes it useful for three audiences at once:
+This makes it useful for two audiences:
 
 - **learners**, who want to understand how RAG works,
-- **practitioners**, who need a way to inspect retrieval failures,
-- **recruiters and hiring managers**, who want to see applied AI engineering judgment rather than vague buzzwords.
+- **practitioners**, who need a way to inspect retrieval failures.
 
 ---
 
@@ -133,25 +132,8 @@ rag-transparency-lab/
 │   ├── reranker.py
 │   └── generator.py
 ├── docs/
-│   ├── SOCIAL_POSTS.md
-│   ├── RAG_LEARNING_GUIDE.md
-│   └── RECRUITER_ANGLE.md
+│   └── RAG_LEARNING_GUIDE.md
 └── assets/
     ├── rag_transparency_poster.png
     └── rag_transparency_architecture.svg
 ```
-
----
-
-## Recruiter-facing summary
-
-I built this to show that I do not treat LLM systems as magic boxes. I work at the level where system quality depends on retrieval design, evaluation logic, ranking decisions, and grounded evidence.
-
-This project sits at the intersection of:
-
-- AI evaluation,
-- retrieval engineering,
-- explainable interfaces,
-- and technical communication.
-
-That is the real skill being demonstrated here.
