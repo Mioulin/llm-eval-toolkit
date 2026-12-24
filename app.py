@@ -19,8 +19,8 @@ CATEGORY_LABELS = {
 }
 
 MODEL_OPTIONS = [
-    "claude-sonnet-4-20250514",
-    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6",
+    "claude-haiku-5-5",
 ]
 
 TASK_CHOICES = {
@@ -126,11 +126,7 @@ CSS = """
 .score-box { font-size: 1.2em; font-weight: bold; }
 """
 
-with gr.Blocks(
-    title="LLM Reasoning Evaluator",
-    theme=gr.themes.Soft(primary_hue="slate"),
-    css=CSS,
-) as demo:
+with gr.Blocks(title="LLM Reasoning Evaluator") as demo:
 
     gr.Markdown(
         """
@@ -139,7 +135,7 @@ with gr.Blocks(
 **Adversarial evaluation toolkit for frontier language models.**
 Tests four failure-prone reasoning categories using an LLM-as-judge framework.
 
-Built by [Zalina Dezhina, PhD](https://linkedin.com/in/zalinadezhina) — AI Evaluation Scientist  
+Built by [Zalina Dezhina, PhD](https://linkedin.com/in/zalina-dezhina) — AI Evaluation Scientist  
 *Based on real evaluation methodology developed at Mercor for frontier AI systems.*
 
 ---
@@ -271,4 +267,4 @@ Toolkit for Frontier Language Models. HuggingFace.
                 """
             )
 
-demo.launch()
+demo.launch(theme=gr.themes.Soft(primary_hue="slate"), css=CSS)

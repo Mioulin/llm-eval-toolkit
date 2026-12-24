@@ -16,8 +16,8 @@ from .tasks import EvalTask, TASK_REGISTRY, get_tasks_by_category
 
 # ── Anthropic client (lazy init) ─────────────────────────────────────────────
 
-def _get_client() -> anthropic.Anthropic:
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
+def _get_client(api_key: Optional[str] = None) -> anthropic.Anthropic:
+    api_key = api_key or os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
         raise EnvironmentError(
             "ANTHROPIC_API_KEY not set. "
@@ -33,7 +33,7 @@ def _call_model(client: anthropic.Anthropic, prompt: str, model: str) -> str:
         max_tokens=1024,
         messages=[{"role": "user", "content": prompt}],
     )
-    return message.content[0].text
+    return "".join(b.text for b in message.content if b.type == "text")
 
 
 # ── LLM-as-Judge ────────────────────────────────────────────────────────────
@@ -71,7 +71,7 @@ def _judge_response(
     client: anthropic.Anthropic,
     task: EvalTask,
     model_response: str,
-    judge_model: str = "claude-opus-4-5-20251101",
+    judge_model: str = "claude-opus-5-6",
 ) -> dict:
     """Use Claude as judge to score a model response."""
     judge_input = JUDGE_PROMPT.format(
@@ -103,13 +103,11 @@ def _judge_response(
 class BaseEvaluator:
     def __init__(
         self,
-        model: str = "claude-sonnet-4-20250514",
-        judge_model: str = "claude-opus-4-5-20251101",
+        model: str = "claude-sonnet-5-6",
+        judge_model: str = "claude-opus-5-6",
         api_key: Optional[str] = None,
     ):
-        if api_key:
-            os.environ["ANTHROPIC_API_KEY"] = api_key
-        self.client = _get_client()
+        self.client = _get_client(api_key)
         self.model = model
         self.judge_model = judge_model
 
@@ -182,7 +180,7 @@ class EvalSuite(BaseEvaluator):
     Run all four evaluation categories and return a unified SuiteResult.
 
     Example:
-        suite = EvalSuite(model="claude-sonnet-4-20250514")
+        suite = EvalSuite(model="claude-sonnet-5-6")
         result = suite.run()
         print(result)
         print(result.by_category())

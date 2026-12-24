@@ -2,6 +2,7 @@
 license: mit
 title: LLM Reasoning Evaluator
 sdk: gradio
+sdk_version: 6.11.0
 colorFrom: blue
 colorTo: indigo
 app_file: app.py
@@ -38,7 +39,9 @@ Four evaluation categories, each targeting a systematic LLM failure mode:
 ## Quick Start
 
 ```bash
-pip install llm-eval-toolkit
+git clone https://github.com/Mioulin/llm-eval-toolkit.git
+cd llm-eval-toolkit
+pip install -r requirements.txt
 ```
 
 ```python
@@ -48,11 +51,11 @@ os.environ["ANTHROPIC_API_KEY"] = "sk-ant-..."
 from llm_eval import EvalSuite, StatisticalReasoningEvaluator
 
 # Run full suite
-suite = EvalSuite(model="claude-sonnet-4-20250514")
+suite = EvalSuite(model="claude-sonnet-5-6")
 result = suite.run()
 
 print(result)
-# SuiteResult(model='claude-sonnet-4-20250514', tasks=11, score=0.78, pass_rate=73%)
+# SuiteResult(model='claude-sonnet-5-6', tasks=11, score=0.78, pass_rate=73%)
 
 print(result.by_category())
 # {'statistical_reasoning': 0.71, 'hallucination': 0.85, 'chain_of_thought': 0.82, 'math_reasoning': 0.73}
@@ -61,7 +64,7 @@ print(result.failure_mode_summary())
 # {'base-rate neglect': 2, 'causal confusion': 2, 'shallow CoT': 1}
 
 # Run single category
-stat_eval = StatisticalReasoningEvaluator(model="claude-haiku-4-5-20251001")
+stat_eval = StatisticalReasoningEvaluator(model="claude-haiku-5-5")
 stat_result = stat_eval.run()
 for r in stat_result.results:
     print(r)
@@ -153,7 +156,7 @@ PLOS Computational Biology.
   author = {Dezhina, Zalina},
   title  = {LLM Reasoning Evaluator: Adversarial Evaluation Toolkit},
   year   = {2025},
-  url    = {https://huggingface.co/spaces/zalinadezhina/llm-reasoning-evaluator}
+  url    = {https://huggingface.co/spaces/mioulin/llm-reasoning-evaluator}
 }
 ```
 
